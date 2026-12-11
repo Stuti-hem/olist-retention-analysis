@@ -12,7 +12,7 @@
      MART_MONTHLY_KPIS  one row per month        (dashboard trends)
      MART_COHORT_RETENTION  one row per cohort x months-since-first-order
 
-   ASSUMED STAGING COLUMN NAMES (rename here if yours differ):
+   STAGING COLUMN NAMES:
      STG_ORDERS: order_id, customer_id, order_status, purchased_at,
                  order_month, delivery_days, delay_days, is_late,
                  is_partial_period
@@ -23,7 +23,7 @@
      STG_ORDER_REVIEWS: order_id, review_score, is_low_review, has_comment
      STG_PRODUCTS: product_id, category_cleaned
 
-   Decision (add to issue log as a note): canceled and unavailable
+   Decision (added to log as a note): canceled and unavailable
    orders (~1%) are excluded from the marts, because they never became
    a real purchase and would inflate order and repeat counts.
    ===================================================================== */

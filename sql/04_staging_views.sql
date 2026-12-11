@@ -1,12 +1,12 @@
 /* =====================================================================
    04_staging_views.sql  —  Phase 2.2–2.4: clean, flag, augment
    ---------------------------------------------------------------------
-   Rules followed (from the DA playbook):
+   Rules followed :
      * RAW is never edited. Cleaning lives in STAGING views.
      * Solvable issues  -> fixed, new column named <col>_cleaned.
      * Unsolvable issues -> rows KEPT, flagged with is_<problem> columns.
      * No imputation unless there is a source of truth.
-   Each view header lists the issue_log IDs it resolves.
+   Each view's header comment box lists the issue_log IDs it resolves.
    ===================================================================== */
 
 
@@ -217,7 +217,7 @@ QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id, payment_sequential ORDER BY _l
 /* ---------------------------------------------------------------------
    STG_ORDER_REVIEWS   (resolves: ISS-02)
    Grain: ONE row per order — some orders have several reviews;
-   we keep the most recent answer, the customer's final opinion.
+   I keep the most recent answer, the customer's final opinion.
    --------------------------------------------------------------------- */
 CREATE OR REPLACE VIEW STG_ORDER_REVIEWS AS
 SELECT
@@ -295,7 +295,6 @@ GROUP BY 1;
 /* ---------------------------------------------------------------------
    STG_CUSTOMER_PROFILE   (augmentation for retention analysis)
    Grain: one row per REAL customer (customer_unique_id).
-   This is the table that answers "who came back?".
    --------------------------------------------------------------------- */
 CREATE OR REPLACE VIEW STG_CUSTOMER_PROFILE AS
 SELECT
@@ -311,7 +310,9 @@ WHERE o.order_status NOT IN ('canceled', 'unavailable')
 GROUP BY 1;
 
 
-/* Quick check to see total real customers, how many are repeat buyers, and whether the repeat rate matches your earlier 3.12% finding (with canceled/unavailable orders excluded) */
+/* Quick check to see total real customers, how many are repeat buyers,
+and whether the repeat rate matches your earlier 3.12% finding (with canceled/unavailable orders excluded) */
+
 SELECT
     COUNT(*) AS total_unique_customers,
     COUNT_IF(is_repeat_customer) AS repeat_customers,

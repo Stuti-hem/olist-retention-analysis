@@ -32,7 +32,7 @@ SELECT COUNT(*) FROM STG_PRODUCTS WHERE category_cleaned IS NULL;
 SELECT (SELECT SUM(price) FROM OLIST_DB.RAW.ORDER_ITEMS) AS raw_revenue,
        (SELECT SUM(price) FROM STG_ORDER_ITEMS)         AS stg_revenue;
 
--- 7. Flag summary -> copy these numbers into issue_log.csv
+-- 7. Flag summary -> for entering into issue_log.csv
 SELECT
     COUNT(*)                                            AS total_orders,
     SUM(IFF(is_approved_before_purchase, 1, 0))         AS approved_before_purchase,
@@ -43,6 +43,6 @@ SELECT
     ROUND(100 * AVG(IFF(is_late, 1, 0)), 1)             AS pct_late
 FROM STG_ORDERS;
 
--- 8. First sneak peek at the big question (save for Phase 4!)
+-- 8. First sneak peek at the question of retention
 SELECT ROUND(100 * AVG(IFF(is_repeat_customer, 1, 0)), 2) AS pct_repeat_customers
 FROM STG_CUSTOMER_PROFILE;

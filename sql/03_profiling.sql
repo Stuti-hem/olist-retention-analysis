@@ -1,6 +1,6 @@
 /* =====================================================================
    03_profiling.sql  —  Phase 2.1: quick profile of the RAW data
-   Run one block at a time. Copy the numbers into logs/issue_log.csv.
+   Findings are logged into insights_log.xlsx and issues into issues_log.xlsx
    Note: every RAW column is STRING, so we treat '' the same as NULL
    and convert to timestamps with TRY_TO_TIMESTAMP (returns NULL
    instead of erroring if a value can't be converted).

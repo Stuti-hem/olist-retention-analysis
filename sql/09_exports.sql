@@ -1,11 +1,5 @@
 /* =====================================================================
-   09_exports.sql  —  Get the data out before the Snowflake trial ends
-   ---------------------------------------------------------------------
-   Run each query, then download the result as CSV: the download icon
-   above the results grid -> "Download as .csv". The download contains
-   ALL rows, even though the grid only previews some of them.
-   Save each file to exports/ in your GitHub repo with the name shown.
-   Tableau Public reads these CSVs (it can't connect to Snowflake).
+   09_exports.sql ---- exporting data for tableau and github.
    ===================================================================== */
 
 USE WAREHOUSE ANALYST_WH;
@@ -29,7 +23,7 @@ ORDER BY cohort_month, months_since_first;
 
 -- E3. exports/customers.csv  (~95k rows)
 --     Dashboard: repeat rate by first-order late/on time, review score, region.
---     Adds your multi-day repeat flag, so Tableau doesn't need to recalculate it.
+--     Adds a multi-day repeat flag, so Tableau doesn't need to recalculate it.
 SELECT
     d.*,
     (d.is_repeat AND DATEDIFF('day', d.first_order_at, d.last_order_at) > 0)
@@ -45,7 +39,7 @@ FROM FACT_ORDERS;
 
 -- E5. exports/category_month_revenue.csv  (a few thousand rows)
 --     Dashboard: revenue mix by category (area chart). Pre-aggregated,
---     so you don't need to export all 112k item rows.
+--     so I don't need to export all 112k item rows.
 SELECT
     order_month,
     is_partial_period,
@@ -59,7 +53,6 @@ ORDER BY 1, 3;
 
 /* ---------------------------------------------------------------------
    CHECK: row counts to compare with each downloaded CSV.
-   Open each CSV and confirm its row count (minus the header) matches.
    --------------------------------------------------------------------- */
 SELECT 'monthly_kpis' AS export_file, COUNT(*) AS expected_rows FROM MART_MONTHLY_KPIS
 UNION ALL SELECT 'cohort_retention', COUNT(*) FROM MART_COHORT_RETENTION

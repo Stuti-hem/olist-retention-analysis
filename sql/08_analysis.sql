@@ -3,9 +3,7 @@
    ---------------------------------------------------------------------
    Main question: why do most Olist customers never order again, and
    what should the business do about it?
-   Each block = one question. Run it, read the result, write the finding
-   in logs/insights_log.csv. "Export" = download results as CSV
-   (the download icon above the results grid) for Excel / Tableau.
+   Each block = one question. 
    Partial months are excluded from trends (is_partial_period).
    ===================================================================== */
 
@@ -60,14 +58,14 @@ ORDER BY 1, 2;
 
 
 /* =====================================================================
-   PART B — DRILL DOWN: explain the biggest movement you found in A1.
-   Revenue = orders x average order value (AOV). Find which one moved,
+   PART B — DRILL DOWN: explain the biggest movement found in A1.
+   Revenue = orders x average order value (AOV). I have to find which one moved,
    then which category / region drove it.
    Set the two months below to the spike (or dip) and the month before.
    ===================================================================== */
 
 SET month_now    = '2017-11-01';   -- the month that moved (Black Friday 2017)
-SET month_before = '2017-10-01';   -- the month you compare against
+SET month_before = '2017-10-01';   -- the month I compare against
 
 
 -- B1. Did orders or AOV drive the change?
@@ -250,7 +248,7 @@ WHERE first_order_review_score IS NOT NULL
 GROUP BY 1
 ORDER BY 1;
 
-/* Check whether day-0 noise is what kept 1★ propped up: */
+/* Checking whether day-0 noise is what kept 1 star propped up: */
 SELECT
     first_order_review_score,
     COUNT(*)                                       AS customers,

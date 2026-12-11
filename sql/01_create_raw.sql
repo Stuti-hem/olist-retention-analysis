@@ -13,7 +13,7 @@ CREATE OR REPLACE FILE FORMAT CSV_FF
   NULL_IF = ('', 'NULL')
   EMPTY_FIELD_AS_NULL = TRUE;
 
--- STAGE = the waiting room where your CSV files will sit before loading
+-- STAGE = the waiting room where CSV files will sit before loading
 CREATE OR REPLACE STAGE LANDING
   FILE_FORMAT = CSV_FF;
 
@@ -24,7 +24,7 @@ LIST @LANDING;
 
 -- Creating tables. One decision to simplify things: in the RAW tables, every column is plain text (STRING). 
 -- RAW means “exactly as it came in”, so nothing can fail to load because of a date or number format. 
--- You convert types later in the STAGING step.
+-- I convert types later in the STAGING step.
 
 USE DATABASE OLIST_DB;
 USE SCHEMA RAW;

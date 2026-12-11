@@ -1,8 +1,6 @@
 /* =====================================================================
-   10_issue_log_fill.sql  —  fill the empty rows of issue_log
-   One block per issue. Each reads RAW (all STRING), so it works
-   regardless of how your staging views were finally written.
-   Copy rows_affected and pct_of_total into the issue log.
+   10_issue_log_fill.sql  —  some final queries for logging exact figures 
+   into issue_log
    ===================================================================== */
 
 USE WAREHOUSE ANALYST_WH;

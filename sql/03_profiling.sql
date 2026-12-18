@@ -94,7 +94,7 @@ SELECT COUNT(*) AS total_orders,
        SUM(IFF(delivered_at < carrier_at,   1, 0)) AS delivered_before_carrier
 FROM t;
 
--- Orders per month: thin months at the start/end are partial (-> ISS-05)
+-- Orders per month: thin months at the start/end are partial (-> ISS-10)
 SELECT DATE_TRUNC('month', TRY_TO_TIMESTAMP(order_purchase_timestamp)) AS month,
        COUNT(*) AS orders
 FROM ORDERS

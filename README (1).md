@@ -4,9 +4,8 @@
 
 An end-to-end analytics project on ~99k real orders from Olist, a Brazilian e-commerce marketplace (2016–2018): raw CSVs loaded into **Snowflake**, cleaned and modelled in **SQL**, analysed for retention, and presented in a **Tableau Public** dashboard.
 
-🔗 **[View the interactive dashboard on Tableau Public](ADD-YOUR-TABLEAU-LINK)**
+🔗 **[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/stuti.hembrom/viz/OlistRetentionAnalysis_17983196387310/OlistRetentionDashboard)**
 
-![Dashboard](images/dashboard.png)
 
 ---
 
@@ -49,7 +48,7 @@ Olist CSVs ──► Snowflake RAW ──► STAGING ─────────
 
 **Tools:** Snowflake (SQL, stages, `COPY INTO`, views, window functions), Tableau Public, Excel (pivot tables and sparklines during exploration), GitHub
 
-![Snowflake database tree](images/snowflake_db_tree.png)
+![Snowflake database tree](images/01_database_tree.png)
 
 ---
 
@@ -113,7 +112,7 @@ Among customers who reviewed their first order, the multi-day repeat rate rises 
 
 ## Data quality
 
-Every issue found was measured and logged in **[logs/issue_log.csv](logs/issue_log.csv)**, with rows affected, % of total, the resolution and an owner team. Issues with a clear source of truth were **fixed**. Issues that would have required guessing were **kept and flagged**, not deleted.
+Every issue found was measured and logged in **[logs/issue_log.csv](logs/issues_log_olist.csv)**, with rows affected, % of total, the resolution and an owner team. Issues with a clear source of truth were **fixed**. Issues that would have required guessing were **kept and flagged**, not deleted.
 
 | Issue | Size | Handling |
 |---|---|---|
@@ -134,7 +133,8 @@ Every issue found was measured and logged in **[logs/issue_log.csv](logs/issue_l
 
 **One check caught a bug in itself:** the first late-delivery query counted undelivered orders as on time and showed **6.6%**. Using delivered orders as the denominator gave the correct **6.8%**.
 
-![STG_ORDERS view](images/stg_orders_sql.png)
+![STG_ORDERS view](images/02a_staging_view_sql.png)
+![STG_ORDERS view](images/02b_staging_view_results.png)
 
 ---
 
@@ -142,7 +142,7 @@ Every issue found was measured and logged in **[logs/issue_log.csv](logs/issue_l
 
 | Metric | Definition |
 |---|---|
-| **Revenue** | Product price + freight (≈ **R$15.74M** in total). Product-price-only figures are lower |
+| **Revenue** | Product price + freight (≈ **R$15.68M** over the 20 full months; ~ R$15.74M including the thin edge months). Product-price-only figures are lower |
 | **Repeat rate** | Customers with 2+ valid orders ÷ all customers (3.04%) |
 | **Multi-day repeat** | Repeat customers whose last order came on a later day than their first (2.17%) |
 | **Late** | Delivered after the estimated date shown to the customer; denominator = delivered orders only |
@@ -199,4 +199,4 @@ Why some numbers differ:
   - time to second order
   - automated refresh of the marts with Snowflake Tasks or dbt
 
-![Query profile](images/query_profile.png)
+![Query profile](images/03_query_profile.png)
